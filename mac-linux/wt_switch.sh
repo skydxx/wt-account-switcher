@@ -188,8 +188,8 @@ _wt_launch() {
     local force_autologin="$2"  # yes | no
 
     # Kill processes
-    pkill -9 -f "WarThunderLauncher" 2>/dev/null || true
-    pkill -9 -f "aces" 2>/dev/null || true
+    pkill -9 -f "WarThunderLauncher.app/Contents/MacOS/" 2>/dev/null || true
+    pkill -9 -x aces 2>/dev/null || true
     sleep 0.2
 
     _wt_set_autologin "$force_autologin"
@@ -370,8 +370,8 @@ wt() {
 
         steam)
             # Launch via Steam without switching account (just open Steam launch URL)
-            pkill -9 -f "WarThunderLauncher" 2>/dev/null || true
-            pkill -9 -f "aces" 2>/dev/null || true
+            pkill -9 -f "WarThunderLauncher.app/Contents/MacOS/" 2>/dev/null || true
+            pkill -9 -x aces 2>/dev/null || true
             sleep 0.2
             echo "🚂 Launching War Thunder via Steam"
             if [[ "$OSTYPE" == "darwin"* ]]; then
@@ -405,8 +405,8 @@ wt() {
                 return 1
             fi
 
-            pkill -9 -f "WarThunderLauncher" 2>/dev/null || true
-            pkill -9 -f "aces" 2>/dev/null || true
+            pkill -9 -f "WarThunderLauncher.app/Contents/MacOS/" 2>/dev/null || true
+            pkill -9 -x aces 2>/dev/null || true
             sleep 0.2
 
             # Read profile metadata
